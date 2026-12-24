@@ -1,4 +1,15 @@
 {
+  "_说明": "示例配置：演示引擎需要哪些字段。skills / target_roles 换成你自己的即可；salary_filter 与 city_pools 是城市与薪资偏好，不填就等于不偏向任何城市。",
   "skills": ["Python", "FastAPI", "RAG", "Agent", "知识库", "工作流", "LLM", "Chroma", "Docker", "SQLite"],
-  "target_roles": ["AI应用工程师", "后端开发工程师"]
+  "target_roles": ["AI应用工程师", "后端开发工程师"],
+  "salary_filter": {
+    "home_cities": ["深圳"],
+    "home_min_accept": 15,
+    "home_min_prefer": 20,
+    "away_min_accept": 20,
+    "away_min_prefer": 25
+  },
+  "city_pools": {
+    "city_priority": {"深圳": "primary"}
+  }
 }
