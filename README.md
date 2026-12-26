@@ -1,6 +1,8 @@
 # job-fit-skill — 简历 × JD 岗位匹配评分（Agent Skill）
 
 [![CI](https://github.com/Liooo0/job-fit-skill/actions/workflows/ci.yml/badge.svg)](https://github.com/Liooo0/job-fit-skill/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Python 3.9+](https://img.shields.io/badge/python-3.9%20%7C%203.11%20%7C%203.13-blue.svg)](https://www.python.org/downloads/)
 
 > **一句话定位**：把简历和 JD 贴给会用的 agent（如 Claude Code），它调**确定性规则引擎**给出可解释的五维匹配报告——总分 + 分档、技能命中、相关缺口、风险提示，再附面试追问建议。
 
@@ -57,7 +59,7 @@ jobhunter-score "AI应用工程师" \
   --config example/config.sample.json
 ```
 
-实际输出（2026-11-13 在干净 venv 安装 v1.0.0 实跑，输出与 [`example/expected-output.txt`](example/expected-output.txt) 逐字一致）：
+实际输出（在干净 venv 安装 `jobhunter-engine v1.1.0` 实跑，输出与 [`example/expected-output.txt`](example/expected-output.txt) 逐字一致）：
 
 ```
 ┌─ 岗位匹配报告 ──────────────────────────────────
@@ -77,15 +79,9 @@ agent 在这份报告上补三件事：结论一句话、缺口是"可改"还是
 
 ## 可验证 demo
 
-1. **CLI 直跑**：上面「试用」两段命令原样执行——2026-11-13 在全新 venv（Python 3.9）安装 v1.0.0 实跑，输出与 [`example/expected-output.txt`](example/expected-output.txt) 逐字一致，无需任何 API key、完全离线
+1. **CLI 直跑**：上面「试用」两段命令原样执行——在干净 venv 安装 `v1.1.0` 实跑，输出与 [`example/expected-output.txt`](example/expected-output.txt) 逐字一致，无需任何 API key、完全离线
 2. **CI 三版本复现**：GitHub Actions 在 Python 3.9 / 3.11 / 3.13 上重复同一断言（见 [ci.yml](.github/workflows/ci.yml)）——「确定性」不是口头承诺
 3. **Agent 集成**：把本仓库 `SKILL.md` + 一份脱敏简历 + 一个 JD 交给你的 agent，按 SKILL.md 指引得到带解读的报告
-
-<!-- 截图位 · 待补
-| 截图 | 内容 | 建议路径 |
-|---|---|---|
-| 1 | agent(Claude Code) 调用评分并给出解读的会话截图 | docs/screenshots/agent-session.png |
--->
 
 ## 分档规则
 
